@@ -60,19 +60,16 @@ class _MovieListingState extends State<MovieListing> {
               children: [
                 Text(
                   'Runtime: ${widget.movie.runtime}',
-                  style: const TextStyle(color: cinemaFontWhite),
                 ),
                 const SizedBox(width: 16),
                 Text(
                   'Rating: ${widget.movie.ageRating}',
-                  style: const TextStyle(color: cinemaFontWhite),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
               widget.movie.screeningTime,
-              style: const TextStyle(color: cinemaFontWhite),
             ),
             const SizedBox(height: 8),
             Text(widget.movie.synopsis),
