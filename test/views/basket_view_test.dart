@@ -88,4 +88,33 @@ void main() {
     expect(BasketRepository.instance.getItems().length, 1);
     expect(find.textContaining('Could not save your booking'), findsOneWidget);
   });
+  testWidgets('deletes only the middle film', (WidgetTester tester) async {
+    for (final String title in <String>['First', 'Middle', 'Last']) {
+      BasketRepository.instance.addItem(
+        TicketItem(
+          movie: Movie(
+            id: title,
+            title: title,
+            synopsis: 'Test',
+            ageRating: '15',
+            runtime: '1h',
+            screeningTime: 'Today',
+            price: 10.0,
+            posterImagePath: 'images/test.jpg',
+          ),
+          quantity: 1,
+        ),
+      );
+    }
+    await openBasket(tester);
+
+    final Finder middleDelete = find.byKey(const ValueKey<String>('delete_1'));
+    await tester.ensureVisible(middleDelete);
+    await tester.tap(middleDelete);
+    await tester.pump();
+
+    expect(find.text('1 x First'), findsOneWidget);
+    expect(find.text('1 x Middle'), findsNothing);
+    expect(find.text('1 x Last'), findsOneWidget);
+  });
 }
