@@ -51,7 +51,6 @@ class MovieCard extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         movie.screeningTime,
-                        style: const TextStyle(color: cinemaFontWhite),
                       ),
                     ],
                   ),
